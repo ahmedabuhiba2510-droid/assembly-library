@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مكتبة تعليمات التجميع المصوّرة</title>
+<meta name="claude:search" content="مكتبة تعليمات تجميع مصوّرة لمنتجات مصنع أجهزة طهي: تاب لكل منتج (بوتاجاز، ميكروويف، فرن، مسطح، بلت إن، هود، كابولي)، وكل تاب فيه موديلاته. اختيار الموديل بيفتح خطوات التجميع على اليمين وجنبها محاكاة 3D بتركّب القطع خطوة بخطوة.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div><h1>مكتبة تعليمات التجميع المصوّرة</h1><p>خطوات التجميع لكل موديل، بالترتيب وبالـ 3D، محطة محطة</p></div>
+  <span class="sp"></span><a class="lnk" href="help.html">إزاي أضيف موديل؟</a>
+</header>
+<main class="wrap">
+  <div class="search"><input id="q" type="search" placeholder="دوّر باسم الموديل أو الكود" aria-label="بحث"></div>
+  <nav id="tabs" class="tabs" role="tablist" aria-label="المنتجات"></nav>
+  <div id="results" class="list" hidden></div>
+  <section id="panel"></section>
+  <p class="note">كل الصفحات والبيانات على جهازك أو سيرفر المصنع. الموقع مش بيكلّم النت خالص.</p>
+</main>
+<script src="assets/lib.js"></script>
+<script src="data/families.js"></script>
+<script src="data/catalog.js"></script>
+<script>LIB.renderHome()</script>
+</body>
+</html>

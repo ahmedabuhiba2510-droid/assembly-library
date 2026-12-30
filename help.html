@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طريقة استخدام المكتبة وإضافة موديل</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div><h1>طريقة استخدام المكتبة وإضافة موديل</h1></div>
+  <span class="sp"></span><a class="lnk" href="index.html">كل الأقسام</a>
+</header>
+<main class="wrap help">
+
+<h2>1. فتح الموقع</h2>
+<ul>
+  <li><b>على اللابتوب:</b> فك الملف المضغوط في أي فولدر، ودبل كليك على <code>index.html</code>. بيفتح في Chrome أو Edge من غير نت ومن غير أي برنامج.</li>
+  <li><b>على شبكة المصنع:</b> انسخ الفولدر كله زي ما هو على أي سيرفر ويب داخلي، أو على فولدر مشترك. مفيش أي إعدادات.</li>
+  <li>الموقع مش بيكلّم النت خالص: مكتبة الـ 3D جوه الفولدر، ومفيش إحصائيات ولا تتبع.</li>
+</ul>
+
+<h2>2. صفحة الموديل</h2>
+<ul>
+  <li>الخطوات على اليمين متقسّمة بالمحطات، ومكتوب جنب كل محطة على الخط ولا خارج الخط.</li>
+  <li>دوس على أي خطوة يشتغل تركيبها ويقف في آخرها. ▶ بيشغّل الموديل كله من الأول للآخر.</li>
+  <li>لف الجهاز بالماوس، وقرّب بالعجلة، وحرّك بـ Shift + سحب. «رجّع الكاميرا» بترجّعها لزاوية الخطوة.</li>
+  <li>القطع اللي بتتركب في الخطوة بتنوّر برتقاني. «شفّاف» بيخلي باقي الجهاز شفاف عشان تشوف القطعة.</li>
+  <li>دوس على أي قطعة في الـ 3D أو في القايمة تعرف اسمها وكودها وبتتركب في أنهي خطوة.</li>
+  <li>الكيبورد: المسطرة (Space) تشغيل ووقف، السهم الشمال التالية، السهم اليمين السابقة.</li>
+</ul>
+
+<h2>3. شاشة محطة العمل</h2>
+<p>كل محطة ليها لينك لوحدها، بيعرض خطواتها بس ويعيدها على طول بخط كبير. ده اللي هيتفتح على شاشة كل ورك ستيشن لما نربطها بالشبكة:</p>
+<pre>model.html?m=cooker/sample-cooker&amp;station=3</pre>
+<p>اللينك ده للموديلات اللي معمولة بملف model.json. صفحة تورنادو الحالية بتفتح كاملة، وشاشة المحطة ليها هتتعمل لما نحوّلها للنظام ده.</p>
+<p>ولو عايز اللينك يفتح على خطوة معيّنة: <code dir="ltr">model.html?m=cooker/sample-cooker&amp;step=5</code>. نفس اللينكات موجودة في قايمة «افتح محطة لوحدها» تحت.</p>
+
+<h2>4. إضافة موديل جديد</h2>
+<ol>
+  <li>اعمل فولدر جوه القسم بتاعه: <code dir="ltr">models/cooker/tornado-9s10g5a1x4asd/</code>. اسم الفولدر حروف إنجليزي صغيرة وأرقام وشرطة بس.</li>
+  <li>حط فيه ملف <code>model.json</code> (شكله تحت)، وجنبه ملفات الأشكال لو فيه (STL أو GLB أو bin) وصور الخطوات لو فيه.</li>
+  <li>شغّل <code>tools/build.bat</code> بدبل كليك (أو <code dir="ltr">python tools/build.py</code>). بيراجع الملف ويقولك لو فيه غلطة، ويعمل <code>model.js</code> ويحدّث قايمة الموديلات.</li>
+  <li>افتح <code>index.html</code> تاني، هتلاقي الموديل في القسم بتاعه.</li>
+</ol>
+<p>عشان تحدّث موديل: عدّل <code>model.json</code> أو بدّل ملف الشكل، وغيّر <code>revision</code> و<code>updated</code>، وشغّل build تاني. أداة build محتاجة Python 3 على الجهاز اللي بيجهّز الموديلات بس، مش على أجهزة الخط.</p>
+<p>الأقسام نفسها في <code>data/families.js</code>: تقدر تغيّر أسماءها أو ترتيبها، أو تضيف قسم جديد وتعمل له فولدر بنفس الـ id في <code>models/</code>.</p>
+
+<h2>5. شكل ملف model.json</h2>
+<p>أسهل طريقة إنك تنسخ <code dir="ltr">models/cooker/sample-cooker/model.json</code> وتعدّل فيه. الكلام اللي بعد // تحت شرح بس، متكتبوش في الملف.</p>
+<pre>{
+  "format": "assembly-library/1",
+  "id": "tornado-9s10g5a1x4asd",
+  "family": "cooker",
+  "name": "بوتاجاز تورنادو 90 سم",
+  "code": "9S10G5A1X4ASD",
+  "status": "draft",              // sample | draft | review | approved
+  "revision": "A",
+  "updated": "2027-01-15",
+  "units": "mm", "up": "z",        // الطول بالمللي، وZ لفوق، ووش الجهاز ناحية -Y
+  "stations": { "1": {"name": "تجهيز ظهر الكافيتي", "line": "offline"}, "2": {"name": "..."} },
+  "groups": { "door": "الباب" },
+  "meshes": [ {"id": "main", "file": "model.bin", "format": "elaraby-bin", "scale": 100} ],
+  "parts": {
+    "base":  {"name": "القاعدة", "code": "T200001", "shape": "box", "size": [600, 600, 15], "at": [0, 0, 57], "mat": "steel"},
+    "knob1": {"name": "نوبة", "code": "L401001", "shape": "cylinder", "r": 17, "h": 24, "axis": "y", "at": [-200, -312, 770], "mat": "black"},
+    "side":  {"name": "الجنب", "code": "T200003", "file": "side.stl", "mat": "enamel"},
+    "lid":   {"name": "الليد", "code": "V410005", "mesh": "main", "node": "lid", "approx": true}
+  },
+  "steps": [
+    {
+      "station": "2", "title": "الجنبين", "text": "ركّب الجنبين واربط كل جنب بمسمارين.",
+      "view": "iso",
+      "add": [ ["sideL", [-300, 0, 0]], ["sideR", [300, 0, 0]] ],
+      "screws": [ {"code": "V301001", "at": [[-280, -200, 90], [-280, 200, 90]], "dir": [-1, 0, 0], "len": 12, "d": 4} ],
+      "tool": "مفك كهربا", "torque": "", "time": 40, "image": "photos/step4.jpg"
+    }
+  ]
+}</pre>
+
+<h3>القطع (parts)</h3>
+<table>
+  <tr><th>الحقل</th><th>معناه</th></tr>
+  <tr><td dir="ltr">name, code</td><td>اسم القطعة وكودها، وبيظهروا في كارت الخطوة.</td></tr>
+  <tr><td dir="ltr">shape</td><td>شكل بسيط: <code>box</code> (size: عرض، عمق، ارتفاع)، <code>cylinder</code> و<code>cone</code> (r، h، axis)، <code>tube</code> (r، ri، h)، <code>sphere</code> (r).</td></tr>
+  <tr><td dir="ltr">shapes</td><td>قطعة متركبة من كذا شكل بسيط، كل واحد ليه at بتاعه (زي حامل الحلل).</td></tr>
+  <tr><td dir="ltr">file</td><td>ملف STL أو GLB للقطعة، مرسوم في مكانه النهائي على الجهاز وبالمللي.</td></tr>
+  <tr><td dir="ltr">mesh + node</td><td>قطعة من ملف كبير للجهاز كله (GLB أو صيغة تورنادو elaraby-bin) باسمها جوه الملف.</td></tr>
+  <tr><td dir="ltr">at, rot</td><td>مكان القطعة النهائي بالمللي، ودورانها بالدرجات.</td></tr>
+  <tr><td dir="ltr">mat, color</td><td>الخامة: steel, inox, enamel, black, white, glass, plastic, brass, alu, copper, rubber, foam, carton. أو لون مباشر زي <code>#3a3f46</code>.</td></tr>
+  <tr><td dir="ltr">approx</td><td><code>true</code> لو الشكل تقريبي ولسه محتاج رسمة، وبيتكتب جنبه «تقريبي».</td></tr>
+</table>
+
+<h3>الخطوات (steps)</h3>
+<table>
+  <tr><th>الحقل</th><th>معناه</th></tr>
+  <tr><td dir="ltr">station</td><td>رقم المحطة. الخطوات اللي ليها نفس الرقم بتتجمع تحت عنوان واحد.</td></tr>
+  <tr><td dir="ltr">title, text, note</td><td>عنوان الخطوة، والشرح، وملاحظة مهمة بتظهر في مربع برتقاني.</td></tr>
+  <tr><td dir="ltr">add</td><td>القطع اللي بتتركب، وكل قطعة جاية منين: <code dir="ltr">["base", [0, 0, -300]]</code> يعني جاية من تحت بـ 300 مم.</td></tr>
+  <tr><td dir="ltr">screws</td><td>المسامير: code، وat (مكان راس المسمار، أو قايمة أماكن)، وdir (اتجاه دخول المسمار)، وlen وd بالمللي. أو node لو المسمار مرسوم في ملف الجهاز.</td></tr>
+  <tr><td dir="ltr">group</td><td>اسم تجميعة خارج الخط (زي <code>door</code>). خطواتها بتعرض قطعها بس.</td></tr>
+  <tr><td dir="ltr">join</td><td>تركيب تجميعة جاهزة على الجهاز: <code dir="ltr">[{"group": "door", "from": [0, -450, 0]}]</code>.</td></tr>
+  <tr><td dir="ltr">move</td><td>تحريك قطعة متركبة لمكان تاني: <code dir="ltr">[["lid", [0, 0, 50]]]</code>.</td></tr>
+  <tr><td dir="ltr">remove</td><td>قطع بتتشال بعد الخطوة دي (زي فيلم حماية).</td></tr>
+  <tr><td dir="ltr">view</td><td>زاوية الكاميرا: front, back, left, right, top, bottom, iso, isoback, spin (لفة كاملة)، أو اتجاه زي <code dir="ltr">[-1, -1, 0.5]</code>.</td></tr>
+  <tr><td dir="ltr">focus, zoom</td><td>القطع اللي الكاميرا تقرّب عليها، ومقدار القرب (أقل من 1 يعني أقرب).</td></tr>
+  <tr><td dir="ltr">tool, torque, time, image</td><td>العدة، وعزم الربط، وزمن الخطوة بالثواني، وصورة حقيقية للخطوة لو موجودة.</td></tr>
+</table>
+
+<h2>6. ملفات الأشكال</h2>
+<ul>
+  <li><b>STL:</b> من SolidWorks: Save As ← STL، بالمللي، ومن غير ما تحرّك القطعة من إحداثيات التجميعة.</li>
+  <li><b>GLB:</b> ملف واحد للجهاز كله، وكل قطعة باسمها. الصور والألوان لازم تكون جوه الملف نفسه.</li>
+  <li><b>elaraby-bin:</b> الصيغة اللي اتعمل بيها سيميوليشن تورنادو، والموقع بيقراها زي ما هي.</li>
+</ul>
+<p class="note">في <code dir="ltr">models/cooker/sample-cooker/</code> موديل تجريبي بأشكال عامة، متخبي من المكتبة (<code dir="ltr">"hidden": true</code>). استخدم الـ model.json بتاعه كقالب لأي موديل جديد. وموديل تورنادو متضاف كصفحة السيميوليشن كاملة زي ما اتعملت (<code dir="ltr">"page": "index.html"</code>).</p>
+</main>
+</body>
+</html>

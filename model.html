@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تعليمات التجميع</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="model">
+<div class="bar">
+  <a id="backlink" href="index.html">→ المكتبة</a>
+  <nav id="ftabs" aria-label="المنتجات"></nav>
+  <select id="msel" aria-label="الموديل" hidden></select>
+  <h1 id="mname"></h1><span id="mcode"></span>
+  <span id="stationTag" hidden></span>
+  <span id="banner" hidden></span>
+</div>
+<aside><nav id="list" aria-label="خطوات التجميع"></nav></aside>
+<main id="view">
+  <canvas id="gl"></canvas>
+  <div id="load">بيحمّل الموديل...</div>
+  <section id="card" aria-live="polite">
+    <div class="r"><span id="num"></span><span id="st"></span><span id="ln"></span><span id="cnt"></span></div>
+    <h2 id="ti"></h2>
+    <p id="de"></p>
+    <p id="note" hidden></p>
+    <div id="meta"></div>
+    <ul id="parts"></ul>
+    <img id="photo" alt="صورة الخطوة" hidden onclick="this.classList.toggle('big')">
+  </section>
+  <section id="info" hidden></section>
+</main>
+<footer>
+  <button id="menu">الخطوات</button>
+  <button id="prev">السابقة</button>
+  <button id="play" aria-label="تشغيل">▶</button>
+  <button id="next">التالية</button>
+  <button id="again">عيد الخطوة</button>
+  <input id="bar" type="range" step="0.02" aria-label="مكانك في الفيديو">
+  <select id="sp" aria-label="السرعة"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+  <button id="xr" aria-pressed="false">شفّاف</button>
+  <button id="cam">رجّع الكاميرا</button>
+  <button id="full">شاشة كاملة</button>
+  <select id="stsel" aria-label="وضع المحطة"></select>
+</footer>
+<script src="assets/lib.js"></script>
+<script src="data/families.js"></script>
+<script src="data/catalog.js"></script>
+<script src="assets/viewer.js"></script>
+<script>LIB.renderModelBar();LIB.loadModel()</script>
+</body>
+</html>
